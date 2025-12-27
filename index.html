@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>BeadArt Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              slate: {
+                50: 'rgb(var(--color-bg-50) / <alpha-value>)',
+                100: 'rgb(var(--color-bg-100) / <alpha-value>)',
+                200: 'rgb(var(--color-bg-200) / <alpha-value>)',
+                300: 'rgb(var(--color-bg-300) / <alpha-value>)',
+                400: 'rgb(var(--color-bg-400) / <alpha-value>)',
+                500: 'rgb(var(--color-bg-500) / <alpha-value>)',
+                600: 'rgb(var(--color-bg-600) / <alpha-value>)',
+                700: 'rgb(var(--color-bg-700) / <alpha-value>)',
+                750: 'rgb(var(--color-bg-750) / <alpha-value>)',
+                800: 'rgb(var(--color-bg-800) / <alpha-value>)',
+                850: 'rgb(var(--color-bg-850) / <alpha-value>)',
+                900: 'rgb(var(--color-bg-900) / <alpha-value>)',
+                950: 'rgb(var(--color-bg-950) / <alpha-value>)',
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+            },
+            transitionTimingFunction: {
+              'spring': 'cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            },
+            keyframes: {
+                'fade-in-up': {
+                    '0%': { opacity: '0', transform: 'translateY(10px)' },
+                    '100%': { opacity: '1', transform: 'translateY(0)' },
+                },
+                'scale-in': {
+                    '0%': { opacity: '0', transform: 'scale(0.95)' },
+                    '100%': { opacity: '1', transform: 'scale(1)' },
+                }
+            },
+            animation: {
+                'fade-in-up': 'fade-in-up 0.4s ease-out forwards',
+                'scale-in': 'scale-in 0.2s ease-out forwards',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* --- GLOBAL RESET & UTILS --- */
+      @media print {
+        @page { margin: 0; size: auto; }
+        body { margin: 0; padding: 0; background: white; }
+      }
+
+      /* HIDE SCROLLBARS BUT KEEP FUNCTIONALITY */
+      .no-scrollbar {
+          -ms-overflow-style: none;  /* IE and Edge */
+          scrollbar-width: none;  /* Firefox */
+      }
+      .no-scrollbar::-webkit-scrollbar {
+          display: none; /* Chrome, Safari and Opera */
+      }
+
+      /* Scroll Fade Mask Utility */
+      .scroll-mask-bottom {
+          mask-image: linear-gradient(to bottom, black calc(100% - 40px), transparent 100%);
+          -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 40px), transparent 100%);
+      }
+
+      body { 
+          min-height: 100vh; 
+          background-color: rgb(var(--color-bg-50)); 
+          color: rgb(var(--color-bg-900)); 
+          overscroll-behavior-y: none;
+          /* Faster transition for color theme synchronization */
+          transition: background-color 0.15s ease-out, color 0.15s ease-out;
+          top: 0 !important; /* Fix Google Translate shifting body */
+      }
+      .dark body { 
+          background-color: rgb(var(--color-bg-950)); 
+          color: rgb(var(--color-bg-100)); 
+      }
+
+      /* Checkerboard Pattern for Transparent Images */
+      .checkerboard-bg {
+        background-color: #f0f0f0;
+        background-image:
+          linear-gradient(45deg, #e0e0e0 25%, transparent 25%),
+          linear-gradient(-45deg, #e0e0e0 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #e0e0e0 75%),
+          linear-gradient(-45deg, transparent 75%, #e0e0e0 75%);
+        background-size: 20px 20px;
+        background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+      }
+      .dark .checkerboard-bg {
+        background-color: #1a1a1a;
+        background-image:
+          linear-gradient(45deg, #262626 25%, transparent 25%),
+          linear-gradient(-45deg, #262626 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #262626 75%),
+          linear-gradient(-45deg, transparent 75%, #262626 75%);
+      }
+
+      /* --- CUSTOM CHECKBOX --- */
+      .custom-checkbox {
+          appearance: none;
+          background-color: transparent;
+          margin: 0;
+          font: inherit;
+          color: currentColor;
+          width: 1.15em;
+          height: 1.15em;
+          border: 2px solid currentColor;
+          border-radius: 0.35em;
+          display: grid;
+          place-content: center;
+          cursor: pointer;
+          transition: 0.2s ease-in-out;
+      }
+
+      .custom-checkbox::before {
+          content: "";
+          width: 0.65em;
+          height: 0.65em;
+          transform: scale(0);
+          transition: 0.12s transform ease-in-out;
+          box-shadow: inset 1em 1em var(--primary);
+          transform-origin: center;
+          clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+      }
+
+      .custom-checkbox:checked {
+          border-color: var(--primary);
+      }
+      
+      .custom-checkbox:checked::before {
+          transform: scale(1);
+      }
+
+      /* --- INPUT HELPERS --- */
+      .no-spinner::-webkit-outer-spin-button,
+      .no-spinner::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .no-spinner { -moz-appearance: textfield; appearance: textfield; }
+
+      /* --- MATERIAL 3 SLIDERS --- */
+      input[type=range] { 
+          -webkit-appearance: none; 
+          appearance: none; 
+          width: 100%; 
+          background: transparent; 
+          cursor: pointer; 
+          outline: none; 
+          height: 20px; 
+          margin: 0;
+          position: relative;
+          z-index: 10;
+      }
+
+      /* Webkit Track */
+      input[type=range]::-webkit-slider-runnable-track { 
+          width: 100%; 
+          height: 6px; 
+          cursor: pointer; 
+          background: rgb(var(--color-bg-300)); 
+          border-radius: 9999px; 
+          transition: background 0.2s; 
+      }
+      .dark input[type=range]::-webkit-slider-runnable-track { 
+          background: rgb(var(--color-bg-700)); 
+      }
+
+      /* Webkit Thumb */
+      input[type=range]::-webkit-slider-thumb { 
+          -webkit-appearance: none; 
+          appearance: none; 
+          height: 18px; 
+          width: 18px; 
+          border-radius: 50%; 
+          background: var(--primary); 
+          cursor: pointer; 
+          margin-top: -6px; /* (thumbHeight 18 - trackHeight 6) / 2 * -1 = -6 */
+          box-shadow: 0 1px 3px rgba(0,0,0,0.3); 
+          transition: transform 0.1s cubic-bezier(0.4, 0.0, 0.2, 1), box-shadow 0.1s; 
+          border: 2px solid white; 
+      }
+      .dark input[type=range]::-webkit-slider-thumb {
+          border: 2px solid rgb(var(--color-bg-900));
+      }
+
+      /* Interactive States */
+      input[type=range]:hover::-webkit-slider-thumb { 
+          transform: scale(1.1); 
+          box-shadow: 0 0 0 4px rgb(var(--primary-rgb) / 0.15); 
+      }
+      input[type=range]:active::-webkit-slider-thumb { 
+          transform: scale(1.2); 
+          box-shadow: 0 0 0 8px rgb(var(--primary-rgb) / 0.25); 
+      }
+
+      /* Firefox */
+      input[type=range]::-moz-range-track { 
+          width: 100%; 
+          height: 6px; 
+          cursor: pointer; 
+          background: rgb(var(--color-bg-300)); 
+          border-radius: 9999px; 
+      }
+      .dark input[type=range]::-moz-range-track { 
+          background: rgb(var(--color-bg-700)); 
+      }
+      input[type=range]::-moz-range-thumb { 
+          height: 18px; 
+          width: 18px; 
+          border-radius: 50%; 
+          background: var(--primary); 
+          cursor: pointer; 
+          border: 2px solid white; 
+          box-shadow: 0 1px 3px rgba(0,0,0,0.3); 
+      }
+      .dark input[type=range]::-moz-range-thumb {
+          border: 2px solid rgb(var(--color-bg-900));
+      }
+
+      /* --- GOOGLE TRANSLATE CUSTOM STYLES --- */
+      .skiptranslate > iframe { display: none !important; }
+      body { top: 0 !important; }
+      .goog-te-banner-frame { display: none !important; }
+      
+      #google_translate_element .goog-te-gadget-simple {
+         background-color: transparent !important;
+         border: 1px solid rgba(148, 163, 184, 0.4) !important;
+         border-radius: 0.5rem !important;
+         padding: 6px 10px !important;
+         font-family: inherit !important;
+         font-size: 13px !important;
+         display: flex !important;
+         align-items: center !important;
+         transition: all 0.2s !important;
+      }
+      
+      .dark #google_translate_element .goog-te-gadget-simple {
+         border-color: rgba(51, 65, 85, 0.6) !important;
+         background-color: rgba(30, 41, 59, 0.3) !important;
+      }
+
+      #google_translate_element .goog-te-gadget-simple:hover {
+          border-color: var(--primary) !important;
+      }
+
+      #google_translate_element .goog-te-gadget-simple img {
+         display: none !important;
+      }
+      
+      #google_translate_element .goog-te-menu-value {
+          margin: 0 !important;
+      }
+
+      #google_translate_element .goog-te-menu-value span {
+         color: #64748b !important;
+         font-weight: 600 !important;
+         text-decoration: none !important;
+         border: none !important;
+      }
+      
+      .dark #google_translate_element .goog-te-menu-value span {
+         color: #94a3b8 !important;
+      }
+      
+      #google_translate_element .goog-te-menu-value span:last-child {
+         display: none !important;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "three": "https://esm.sh/three@0.161.0",
+    "three/examples/jsm/controls/OrbitControls": "https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js",
+    "three/": "https://esm.sh/three@^0.182.0/"
+  }
+}
+</script>
+<script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+      pageLanguage: 'en', 
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE, 
+      autoDisplay: false
+  }, 'google_translate_element');
+}
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+  <body class="transition-colors duration-150">
+    <div id="root"></div>
+  </body>
+</html>

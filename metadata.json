@@ -1,0 +1,5 @@
+{
+  "name": "BeadArt Creator",
+  "description": "Convert images into Hama/Artkal bead patterns using specific color palettes and board sizes.",
+  "requestFramePermissions": []
+}

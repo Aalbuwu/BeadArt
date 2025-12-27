@@ -1,0 +1,182 @@
+export type Language = 'en' | 'es';
+
+export const translations = {
+  en: {
+    // Header & Meta
+    midiSeries: 'Midi Series',
+    miniSeries: 'Mini Series',
+    exportSession: 'Export Session',
+    importSession: 'Import Session',
+    downloadSource: 'Download Source',
+    printTemplate: 'Print Chart',
+    
+    // Project Panel
+    project: 'Project',
+    boardType: 'Board Type',
+    boardDimensions: 'Board Dimensions',
+    boards: 'Boards',
+    columns: 'Columns',
+    rows: 'Rows',
+    totalSize: 'Total Size',
+    uploadTitle: 'Click to upload',
+    uploadSubtitle: 'or drag and drop',
+    uploadFormats: 'PNG, JPG or GIF (Max 10MB)',
+    
+    // Settings
+    configuration: 'Configuration',
+    resetSettings: 'Reset',
+    transformScale: 'Transform & Scale',
+    scale: 'Scale',
+    posX: 'Pos X',
+    posY: 'Pos Y',
+    processingStyle: 'Processing & Art Style',
+    removeBg: 'Remove BG',
+    pickColorHint: 'Pick a color from the preview to remove it.',
+    spriteMode: 'Sprite Mode',
+    autoCrop: 'Auto Crop',
+    colorDepth: 'Color Quantization',
+    dithering: 'Dithering',
+    ditheringHint: 'Smoother gradients (speckled look)',
+    smartMatching: 'Smart Matching',
+    colorSimilarity: 'Color Similarity',
+    palette: 'Bead Palette',
+    basicAdjustments: 'Basic Adjustments',
+    brightness: 'Brightness',
+    contrast: 'Contrast',
+    saturation: 'Saturation',
+    alphaCutoff: 'Alpha Cutoff',
+    
+    // Workspace
+    workspace: 'Workspace',
+    modified: 'Modified',
+    reset: 'Reset',
+    showGrid: 'Show Grid',
+    processing: 'PROCESSING',
+    generating: 'Generating Bead Pattern...',
+    uploadPrompt: 'Upload an image to start designing',
+    
+    // Comparison & 3D
+    switchSlider: 'Switch to Slider View',
+    switchSide: 'Switch to Side-by-Side',
+    original: 'Original',
+    beadPattern: 'Bead Pattern',
+    result: 'Result',
+    opacity: 'Opacity',
+    clickPick: 'Click image to pick color',
+    clickPaint: 'Click grid to paint',
+    dragCompare: 'Drag slider to compare',
+    viz3D: '3D Visualization (Real Scale)',
+    ironedView: 'Ironed View',
+    
+    // Materials List
+    materials: 'Materials',
+    total: 'Total',
+    paintTool: 'Tools',
+    undo: 'Undo',
+    redo: 'Redo',
+    cursor: 'Brush',
+    bucket: 'Bucket Fill',
+    erase: 'Erase',
+    removedColors: 'Removed Colors',
+    restoreColor: 'Restore Color',
+    replaceMatch: 'Replace with closest match',
+    removeTrans: 'Remove (Make Transparent)',
+    emptyList: 'Your bead count and color list will appear here once processed.',
+    materialListTitle: 'Material List',
+    noActiveColors: 'No active colors.',
+    
+    // Tabs
+    tabUsed: 'Used Colors',
+    tabPalette: 'Full Palette',
+    searchColor: 'Search color...'
+  },
+  es: {
+    // Header & Meta
+    midiSeries: 'Serie Midi',
+    miniSeries: 'Serie Mini',
+    exportSession: 'Exportar Sesión',
+    importSession: 'Importar Sesión',
+    downloadSource: 'Descargar Código',
+    printTemplate: 'Imprimir Patrón',
+    
+    // Project Panel
+    project: 'Proyecto',
+    boardType: 'Tipo de Placa',
+    boardDimensions: 'Dimensiones de Placas',
+    boards: 'Placas',
+    columns: 'Columnas',
+    rows: 'Filas',
+    totalSize: 'Tamaño Total',
+    uploadTitle: 'Clic para subir',
+    uploadSubtitle: 'o arrastrar y soltar',
+    uploadFormats: 'PNG, JPG o GIF (Max 10MB)',
+    
+    // Settings
+    configuration: 'Configuración',
+    resetSettings: 'Reiniciar',
+    transformScale: 'Transformar y Escalar',
+    scale: 'Escala',
+    posX: 'Pos X',
+    posY: 'Pos Y',
+    processingStyle: 'Estilo y Procesamiento',
+    removeBg: 'Quitar Fondo',
+    pickColorHint: 'Elige un color de la vista previa para quitarlo.',
+    spriteMode: 'Modo Sprite',
+    autoCrop: 'Recorte Auto',
+    colorDepth: 'Cuantización de Color',
+    dithering: 'Dithering (Difuminado)',
+    ditheringHint: 'Degradados suaves (punteado)',
+    smartMatching: 'Coincidencia Inteligente',
+    colorSimilarity: 'Similitud de Color',
+    palette: 'Paleta de Beads',
+    basicAdjustments: 'Ajustes Básicos',
+    brightness: 'Brillo',
+    contrast: 'Contraste',
+    saturation: 'Saturación',
+    alphaCutoff: 'Corte Alfa',
+    
+    // Workspace
+    workspace: 'Espacio de Trabajo',
+    modified: 'Modificado',
+    reset: 'Resetear',
+    showGrid: 'Mostrar Cuadrícula',
+    processing: 'PROCESANDO',
+    generating: 'Generando Patrón...',
+    uploadPrompt: 'Sube una imagen para empezar',
+    
+    // Comparison & 3D
+    switchSlider: 'Cambiar a Deslizante',
+    switchSide: 'Cambiar a Lado a Lado',
+    original: 'Original',
+    beadPattern: 'Patrón',
+    result: 'Resultado',
+    opacity: 'Opacidad',
+    clickPick: 'Clic para elegir color',
+    clickPaint: 'Clic para pintar',
+    dragCompare: 'Arrastra para comparar',
+    viz3D: 'Visualización 3D (Escala Real)',
+    ironedView: 'Efecto Planchado',
+    
+    // Materials List
+    materials: 'Materiales',
+    total: 'Total',
+    paintTool: 'Herramientas',
+    undo: 'Deshacer',
+    redo: 'Rehacer',
+    cursor: 'Pincel',
+    bucket: 'Cubo Pintura',
+    erase: 'Borrar',
+    removedColors: 'Colores Eliminados',
+    restoreColor: 'Restaurar Color',
+    replaceMatch: 'Reemplazar con el más cercano',
+    removeTrans: 'Eliminar (Hacer Transparente)',
+    emptyList: 'Tu lista de materiales aparecerá aquí al procesar.',
+    materialListTitle: 'Lista de Materiales',
+    noActiveColors: 'Sin colores activos.',
+    
+    // Tabs
+    tabUsed: 'Colores Usados',
+    tabPalette: 'Paleta Completa',
+    searchColor: 'Buscar color...'
+  }
+};
